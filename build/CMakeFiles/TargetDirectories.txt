@@ -1,0 +1,7 @@
+C:/Users/unkno/AppData/Local/AXTRA-LIB/build/CMakeFiles/AxtraTest.dir
+C:/Users/unkno/AppData/Local/AXTRA-LIB/build/CMakeFiles/edit_cache.dir
+C:/Users/unkno/AppData/Local/AXTRA-LIB/build/CMakeFiles/rebuild_cache.dir
+C:/Users/unkno/AppData/Local/AXTRA-LIB/build/CMakeFiles/list_install_components.dir
+C:/Users/unkno/AppData/Local/AXTRA-LIB/build/CMakeFiles/install.dir
+C:/Users/unkno/AppData/Local/AXTRA-LIB/build/CMakeFiles/install/local.dir
+C:/Users/unkno/AppData/Local/AXTRA-LIB/build/CMakeFiles/install/strip.dir

@@ -1,0 +1,72 @@
+
+#include <cstdint>
+
+int main()
+{
+    AXTR_GraphicInstance Instance;
+    AXTR_GraphicContext Context;
+
+    AXTR_PhysicalDeviceDependencies Dependencies(AXTR_DEP_RANDOM);
+    AXTR_QueueDependencies QDep;
+
+    Instance.setContext(Context, 1);
+
+    AXTR_PhysicalDeviceArray PhysicalDevices{};
+
+    get_physical_devicesAXTR(&PhysicalDevices);
+    PhysicalDevices.filter_dependencies(Dependencies);
+
+    Instance.setDevice(PhysicalDevices.get_better_status());
+    Instance.setQueues(QDep);
+
+    Instance.getContext(1).setSurface(Window);
+
+    AXTR_SwapChain SwapChain(...);
+    SwapChain.recreate(...);
+
+    Instance.getContext(1).setSwapChain(SwapChain);
+
+    float vertices[] =
+    {
+         0.0f, -0.5f,
+         0.5f,  0.5f,
+        -0.5f,  0.5f
+    };
+
+    AXTR_Buffer VBO = Instance.createBuffer({
+        AXTR_BUFFER_VERTEX,
+        sizeof(vertices),
+        vertices
+    });
+
+    AXTR_GAXTRShader Shader;
+    Shader.load("triangle.GAXTR");
+
+    AXTR_Prompt Prompt;
+    AXTR_Cmd Cmd;
+
+    Instance.getContext(1).setRenderTarget(Cmd);
+    while (Window.isOpen())
+    {
+        Window.pollEvents();
+
+        Prompt.record();
+        Prompt.setShader(Shader);
+
+        Prompt.beginRender(
+            Instance.getContext(1).getRenderTarget()
+        );
+
+        Prompt.bindVertexBuffer(VBO);
+        Prompt.draw(3, 1, 0, 0);
+
+        Prompt.endRender();
+
+        Cmd.submit(Prompt);
+        Cmd.commit(Instance);
+    }
+
+    Instance.waitIdle();
+
+    return 0;
+}
