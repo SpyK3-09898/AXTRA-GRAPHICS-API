@@ -46,7 +46,7 @@ class AXTR_Instance{
 
 		void setContext(AXTR_GraphicContext& Context, uint8_t Id)
 		{
-			if(Contexts.find(Id) == Contexts.end())
+			if(Contexts.find(Id) != Contexts.end())
 			{
 				AXTR_LAST_STATUS = AxtraStatus::CONTEXT_ALR_DEFINED;
 				return;
@@ -60,14 +60,14 @@ class AXTR_Instance{
 			return &Contexts[Id];
 		}
 
-		void setDevice(AXTR_PhysicalDevice* Device){
+		void setDevice(AXTR_PhysicalDevice* Dev){
 
 			if(DeviceDefined)
 			{
 				AXTR_LAST_STATUS = AxtraStatus::DEVICE_ALR_DEFINED;
 				return;
 			}
-			Device = Device;
+			Device = *Dev;
 			DeviceDefined=true;
 		}
 

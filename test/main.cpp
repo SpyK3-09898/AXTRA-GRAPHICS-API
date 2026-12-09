@@ -6,7 +6,7 @@
 #include <GLFW/glfw3.h>
 
 int main(){
-
+	
 	if(!glfwInit())
 		throw "Cannot Initialize GLFW";
 	    GLFWwindow* window = glfwCreateWindow(
@@ -15,7 +15,7 @@ int main(){
         "Project",
         nullptr,
         nullptr
-    );
+    	);
     if (!window)
     {
         glfwTerminate();
@@ -23,11 +23,6 @@ int main(){
     }
 
     glfwMakeContextCurrent(window);
-    while (!glfwWindowShouldClose(window))
-    {
-        glfwSwapBuffers(window);
-        glfwPollEvents();
-    }
 
 	AXTR_Instance Instance;
     AXTR_GraphicContext Context;
@@ -49,5 +44,11 @@ int main(){
 	AXTR_NativeWindow Window;
 	AxtraStatus SetSurfaceStatus = Instance.getContext(1)->setSurface(Window);
 
+	while (!glfwWindowShouldClose(window))
+    {
+        glfwSwapBuffers(window);
+        glfwPollEvents();
+    }
+	
 	return 0;
 }
