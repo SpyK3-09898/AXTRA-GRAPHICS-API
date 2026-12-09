@@ -17,8 +17,14 @@
 //Build Axtra tests
 AXTRA_BUILD_TESTS:BOOL=ON
 
+//Enable SwiftShader support
+AXTRA_ENABLE_SWIFTSHADER:BOOL=ON
+
 //Axtra installation directory
 AXTRA_INSTALL_PREFIX:PATH=
+
+//SwiftShader Vulkan API version
+AXTRA_SWIFTSHADER_API_VERSION:STRING=1.0.5
 
 //Value Computed by CMake
 Axtra_BINARY_DIR:STATIC=C:/Users/unkno/AppData/Local/AXTRA-LIB/build
@@ -342,6 +348,9 @@ Vulkan_INCLUDE_DIR:PATH=C:/VulkanSDK/1.4.363.1/include
 
 //Path to a library.
 Vulkan_LIBRARY:FILEPATH=C:/VulkanSDK/1.4.363.1/Lib/vulkan-1.lib
+
+//The directory containing a CMake configuration file for glfw3.
+glfw3_DIR:PATH=glfw3_DIR-NOTFOUND
 
 
 ########################

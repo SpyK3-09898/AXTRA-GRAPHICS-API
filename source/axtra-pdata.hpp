@@ -100,6 +100,7 @@ struct PhysicalDeviceDependencies{
 /*
 	- AXTRA PHYSICAL DEVICE -
 */
+struct AXTR_PhysicalDeviceArray;
 struct AXTR_PhysicalDevice{
 
 	friend class AXTR_PhysicalDeviceArray;
@@ -140,8 +141,8 @@ struct AXTR_PhysicalDeviceArray{
 		std::vector<AXTR_PhysicalDevice>Devices;
 	public: // Filter GPUs Based On Dependencies:
 		void filter_dependencies(PhysicalDeviceDependencies& Dependecies){
+			 
 			using Dp = PhysicalDeviceDependency;
-
 			std::erase_if(Devices, [&](const AXTR_PhysicalDevice& D){
 
 				auto Has = [&](std::string_view Name){

@@ -1,10 +1,29 @@
 
+#pragma once
+
 #include "Axtra/status.hpp"
 #include "axtra-pdata.hpp"
 #include "axtra-qdata.hpp"
 #include "Axtra/macros.hpp"
 #include "Axtra/axtr-err.hpp"
 #include "Axtra/axtr-data.hpp"
+#include "context.hpp"
+
+#include <cstdint>
+#include <filesystem>
+#include <stdexcept>
+#include <unordered_map>
+
+/*
+	- AXTRA SWIFT SHADER ENABLED -
+*/
+inline class {
+	friend class AXTR_Instance;
+	friend AxtraStatus AXTR_createInstance(AXTR_Instance* Instance); 
+	private:
+		bool Value=false;
+} AXTR_SwiftShaderEnabled;
+
 /*
 	- AXTRA INSTANCE -
 	Main Instance
@@ -16,6 +35,8 @@ class AXTR_Instance{
 		AXTR_InternalData IData;
 		AXTR_PhysicalDevice Device = AXTR_NULL_OBJ;
 
+		std::unordered_map<uint8_t, AXTR_GraphicContext> Contexts;
+
 		bool Initialized=false;
 		bool DeviceDefined=false;
 
@@ -23,7 +44,23 @@ class AXTR_Instance{
 		friend AxtraStatus AXTR_getPhysicalDevices(AXTR_Instance* Instance, AXTR_PhysicalDeviceArray* Array);
 	public:
 
-		void setDevice(AXTR_PhysicalDevice& Device){
+		void setContext(AXTR_GraphicContext& Context, uint8_t Id)
+		{
+			if(Contexts.find(Id) == Contexts.end())
+			{
+				AXTR_LAST_STATUS = AxtraStatus::CONTEXT_ALR_DEFINED;
+				return;
+			}
+			Contexts[Id] = Context;
+		}
+
+		AXTR_GraphicContext* getContext(uint8_t Id){
+			if(Contexts.find(Id) == Contexts.end())
+				return AXTR_NULL_POINTER;
+			return &Contexts[Id];
+		}
+
+		void setDevice(AXTR_PhysicalDevice* Device){
 
 			if(DeviceDefined)
 			{
@@ -88,6 +125,76 @@ class AXTR_Instance{
 	Create A Vulkan Instance
 */
 inline AxtraStatus AXTR_createInstance(AXTR_Instance* Instance){
+
+	#ifndef AXTRA_IMPL
+		throw std::runtime_error("Cannot Find Axtra Implementation(Define Macro: 'AXTRA_IMPL' In Main File).");
+		exit(1);
+	#endif
+
+	if(!AXTR_SwiftShaderEnabled.Value)
+	{
+		#ifdef AXTRA_RELATIVE_PATH
+
+			std::filesystem::path SwiftPath(AXTRA_RELATIVE_PATH);
+			SwiftPath = SwiftPath / "external/lib/Swift";
+
+			// Complete Path Based On System
+			#if defined(_WIN32)
+			#if defined(_M_ARM64)
+				SwiftPath /= "Win/arm64/vk_swiftshader.dll";
+			#elif defined(_M_X64) || defined(__x86_64__)
+				SwiftPath /= "Win/x86_64/vk_swiftshader.dll";
+			#else
+				#error "Unsupported Windows architecture"
+			#endif
+			#elif defined(__APPLE__)
+			#if defined(__arm64__) || defined(__aarch64__)
+				SwiftPath /= "MacOS/arm64/libvk_swiftshader.dylib";
+			#elif defined(__x86_64__)
+				SwiftPath /= "MacOS/x86_64/libvk_swiftshader.dylib";
+			#else
+				#error "Unsupported macOS architecture"
+			#endif
+			#elif defined(__linux__)
+				SwiftPath /= "Linux/libvk_swiftshader.so";
+			#else
+				#error "Unsupported operating system"
+			#endif
+
+			if(std::filesystem::exists(SwiftPath))
+			{
+				std::filesystem::path ManifestPath = SwiftPath.parent_path() / "vk_swiftshader_icd.json";
+				if(std::filesystem::exists(ManifestPath))
+				{
+					std::string Manifest = std::filesystem::absolute(ManifestPath).string();
+					const char* ExistingDrivers = std::getenv("VK_ADD_DRIVER_FILES");
+
+					std::string Drivers = ExistingDrivers ? ExistingDrivers : "";
+					if(Drivers.find(Manifest) == std::string::npos)
+					{
+						if(!Drivers.empty())
+						{
+							#if defined(_WIN32)
+								Drivers += ";";
+							#else
+								Drivers += ":";
+							#endif
+						}
+
+						Drivers += Manifest;
+					}
+
+					#if defined(_WIN32)
+						if(_putenv_s("VK_ADD_DRIVER_FILES", Drivers.c_str()) == 0)
+							AXTR_SwiftShaderEnabled.Value = true;
+					#else
+						if(setenv("VK_ADD_DRIVER_FILES", Drivers.c_str(), 1) == 0)
+							AXTR_SwiftShaderEnabled.Value = true;
+					#endif
+				}
+			}
+		#endif
+	}
 
 	if(Instance == nullptr || Instance->Initialized)
 		return AxtraStatus::AXTR_VULKAN_INTERNAL_ERR;

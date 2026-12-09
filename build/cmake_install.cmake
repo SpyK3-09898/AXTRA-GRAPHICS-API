@@ -38,6 +38,14 @@ if(NOT DEFINED CMAKE_OBJDUMP)
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/Axtra/SwiftShader" TYPE FILE FILES "C:/Users/unkno/AppData/Local/AXTRA-LIB/external/lib/Swift/Win/x86_64/vk_swiftshader.dll")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/Axtra/SwiftShader" TYPE FILE RENAME "vk_swiftshader_icd.json" FILES "C:/Users/unkno/AppData/Local/AXTRA-LIB/build/vk_swiftshader_icd_install.json")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/include" TYPE DIRECTORY FILES "C:/Users/unkno/AppData/Local/AXTRA-LIB/include/")
 endif()
 

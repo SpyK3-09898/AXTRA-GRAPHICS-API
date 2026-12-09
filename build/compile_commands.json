@@ -1,7 +1,7 @@
 [
 {
   "directory": "C:/Users/unkno/AppData/Local/AXTRA-LIB/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles/AxtraTest.dir/includes_CXX.rsp -g -o CMakeFiles\\AxtraTest.dir\\test\\main.cpp.obj -c C:\\Users\\unkno\\AppData\\Local\\AXTRA-LIB\\test\\main.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DAXTRA_RELATIVE_PATH=\\\"../../\\\" @CMakeFiles/AxtraTest.dir/includes_CXX.rsp -g -o CMakeFiles\\AxtraTest.dir\\test\\main.cpp.obj -c C:\\Users\\unkno\\AppData\\Local\\AXTRA-LIB\\test\\main.cpp",
   "file": "C:/Users/unkno/AppData/Local/AXTRA-LIB/test/main.cpp",
   "output": "CMakeFiles/AxtraTest.dir/test/main.cpp.obj"
 }

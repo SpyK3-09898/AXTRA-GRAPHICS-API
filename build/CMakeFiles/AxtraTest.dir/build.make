@@ -95,6 +95,7 @@ AxtraTest_EXTERNAL_OBJECTS =
 
 C:/Users/unkno/AppData/Local/AXTRA-LIB/test/bin/AxtraTest.exe: CMakeFiles/AxtraTest.dir/test/main.cpp.obj
 C:/Users/unkno/AppData/Local/AXTRA-LIB/test/bin/AxtraTest.exe: CMakeFiles/AxtraTest.dir/build.make
+C:/Users/unkno/AppData/Local/AXTRA-LIB/test/bin/AxtraTest.exe: C:/Users/unkno/AppData/Local/AXTRA-LIB/external/dependencies/glfw/glfw-3.5.1.bin.WIN64/lib-mingw-w64/libglfw3.a
 C:/Users/unkno/AppData/Local/AXTRA-LIB/test/bin/AxtraTest.exe: C:/VulkanSDK/1.4.363.1/Lib/vulkan-1.lib
 C:/Users/unkno/AppData/Local/AXTRA-LIB/test/bin/AxtraTest.exe: CMakeFiles/AxtraTest.dir/linkLibs.rsp
 C:/Users/unkno/AppData/Local/AXTRA-LIB/test/bin/AxtraTest.exe: CMakeFiles/AxtraTest.dir/objects1.rsp

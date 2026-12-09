@@ -1,1 +1,1 @@
--I"C:/Users/unkno/AppData/Local/AXTRA-LIB/include" -isystem C:/VulkanSDK/1.4.363.1/include
+-I"C:/Users/unkno/AppData/Local/AXTRA-LIB/include" -isystem C:/VulkanSDK/1.4.363.1/include -isystem "C:/Users/unkno/AppData/Local/AXTRA-LIB/external/dependencies/glfw/glfw-3.5.1.bin.WIN64/include"

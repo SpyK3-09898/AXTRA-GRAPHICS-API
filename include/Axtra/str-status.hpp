@@ -37,12 +37,24 @@ inline AXTR_Status axtr_StatusToString(AxtraStatus Status){
 			break;
 		case AxtraStatus::AXTR_SUCCESS:
 			St.Title = "Success";
-			St.Description = "Operation completed successfully.";
+			St.Description = "Operation Completed Successfully.";
 			break;
 		case AxtraStatus::AXTR_VULKAN_INTERNAL_ERR:
 			St.Title = std::string(string_VkResult(AXTR_VULKAN_ERR));
 			St.Description = "BackEnd(Vulkan API) Internal Error";
 			break;
+		case AxtraStatus::DEVICE_ALR_DEFINED:
+			St.Title = "Graphic Device Already Defined";
+			St.Description = "Instance Already Have A Graphic Device";
+			break; 
+		case AxtraStatus::DOESNT_HAVE_FQUEUES_WITH_DEPENDENCIES:
+			St.Title = "Doesn't Have Family Queues Whit Required Dependencies";
+			St.Description = "Cannot Find Family Queues Whit User Required Expecifications";
+			break;
+			case AxtraStatus::CONTEXT_ALR_DEFINED:
+			St.Title = "Graphic Context Already Defined";
+			St.Description = "Instance Already Have A AXTR-Context With This ID";
+			break; 
 	}
 
 	return St;
