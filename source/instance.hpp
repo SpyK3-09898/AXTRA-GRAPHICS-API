@@ -62,6 +62,12 @@ class AXTR_Instance{
 
 		void setDevice(AXTR_PhysicalDevice* Dev){
 
+			if(Dev == AXTR_NULL_POINTER)
+			{
+				AXTR_LAST_STATUS = AxtraStatus::DEVICE_IS_NULL;
+				return;
+			}
+
 			if(DeviceDefined)
 			{
 				AXTR_LAST_STATUS = AxtraStatus::DEVICE_ALR_DEFINED;
@@ -206,7 +212,7 @@ inline AxtraStatus AXTR_createInstance(AXTR_Instance* Instance){
 	AppInfo.applicationVersion = VK_MAKE_VERSION(1, 0, 0);
 	AppInfo.pEngineName = "AXTRA ENGINE";
 	AppInfo.engineVersion = VK_MAKE_VERSION(1, 0, 0);
-	AppInfo.apiVersion = VK_API_VERSION_1_0;
+	AppInfo.apiVersion = VK_API_VERSION_1_1;
 
 	VkInstanceCreateInfo CreateInfo{};
 

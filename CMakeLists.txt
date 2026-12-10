@@ -25,6 +25,12 @@ set(CMAKE_INSTALL_PREFIX "${AXTRA_INSTALL_PREFIX}" CACHE PATH "Axtra installatio
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
+if(PROJECT_IS_TOP_LEVEL)
+	set(AXTRA_BUILD_TESTS ON)
+else()
+	set(AXTRA_BUILD_TESTS OFF)
+endif()
+
 option(AXTRA_BUILD_TESTS "Build Axtra tests" ON)
 option(AXTRA_ENABLE_SWIFTSHADER "Enable SwiftShader support" ON)
 
@@ -160,7 +166,6 @@ if(AXTRA_ENABLE_SWIFTSHADER)
 endif()
 
 add_library(Axtra INTERFACE)
-
 add_library(AXTRA::Axtra ALIAS Axtra)
 
 target_compile_features(Axtra INTERFACE cxx_std_20)

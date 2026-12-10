@@ -51,10 +51,14 @@ inline AXTR_Status axtr_StatusToString(AxtraStatus Status){
 			St.Title = "Doesn't Have Family Queues Whit Required Dependencies";
 			St.Description = "Cannot Find Family Queues Whit User Required Expecifications";
 			break;
-			case AxtraStatus::CONTEXT_ALR_DEFINED:
+		case AxtraStatus::CONTEXT_ALR_DEFINED:
 			St.Title = "Graphic Context Already Defined";
 			St.Description = "Instance Already Have A AXTR-Context With This ID";
 			break; 
+		case AxtraStatus::DEVICE_IS_NULL:
+			St.Title = "Invalid Device";
+			St.Description = "Graphic Device Is A Null Pointer";
+			break;
 	}
 
 	return St;

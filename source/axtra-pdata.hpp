@@ -141,7 +141,7 @@ struct AXTR_PhysicalDeviceArray{
 		std::vector<AXTR_PhysicalDevice>Devices;
 	public: // Filter GPUs Based On Dependencies:
 		void filter_dependencies(PhysicalDeviceDependencies& Dependecies){
-			 
+					 
 			using Dp = PhysicalDeviceDependency;
 			std::erase_if(Devices, [&](const AXTR_PhysicalDevice& D){
 
@@ -166,7 +166,8 @@ struct AXTR_PhysicalDeviceArray{
 				void** Tail = &F2.pNext;
 				auto Link = [&](auto& S){ *Tail = &S; Tail = &S.pNext; };
 
-				if(D.Properties.apiVersion >= VK_API_VERSION_1_2){ Link(V11); Link(V12); }
+				if(D.Properties.apiVersion >= VK_API_VERSION_1_1){ Link(V11); }
+				if(D.Properties.apiVersion >= VK_API_VERSION_1_2){ Link(V12); }
 				if(D.Properties.apiVersion >= VK_API_VERSION_1_3){ Link(V13); }
 				if(Has(VK_EXT_MESH_SHADER_EXTENSION_NAME))               Link(Mesh);
 				if(Has(VK_KHR_RAY_TRACING_PIPELINE_EXTENSION_NAME))      Link(RT);
@@ -312,6 +313,7 @@ struct AXTR_PhysicalDeviceArray{
 				Status += Limits.maxBoundDescriptorSets >= 8 ? 1 : 0;
 
 				Dev.Status = Status;
+				Dev.StatusDefined = true;
 
 				if(BetterDevice == AXTR_NULL_POINTER || Status > better_status){
 
@@ -319,7 +321,6 @@ struct AXTR_PhysicalDeviceArray{
 					BetterDevice = DevicePointer;
 
 				}
-
 			}
 
 			return BetterDevice;

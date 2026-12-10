@@ -31,7 +31,7 @@ inline AxtraStatus AXTR_getPhysicalDevices(AXTR_Instance* Instance, AXTR_Physica
 	);
 	if(Res2 != VK_SUCCESS)
 	{
-		AXTR_VULKAN_ERR = Res1;
+		AXTR_VULKAN_ERR = Res2;
 		return AxtraStatus::AXTR_VULKAN_INTERNAL_ERR;
 	}
 	

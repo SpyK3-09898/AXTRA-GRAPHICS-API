@@ -1,11 +1,17 @@
 {
 	"abstract" : true,
+	"artifacts" : 
+	[
+		{
+			"path" : "C:/VulkanSDK/1.4.363.1/Bin/glslc.exe"
+		}
+	],
 	"backtrace" : 3,
 	"backtraceGraph" : 
 	{
 		"commands" : 
 		[
-			"add_library",
+			"add_executable",
 			"find_package"
 		],
 		"files" : 
@@ -21,7 +27,7 @@
 			{
 				"command" : 1,
 				"file" : 1,
-				"line" : 33,
+				"line" : 39,
 				"parent" : 0
 			},
 			{
@@ -31,7 +37,7 @@
 			{
 				"command" : 0,
 				"file" : 0,
-				"line" : 727,
+				"line" : 733,
 				"parent" : 2
 			}
 		]
@@ -41,15 +47,16 @@
 		"major" : 2,
 		"minor" : 10
 	},
-	"id" : "Vulkan::Headers::@6890427a1f51a3e7e1df",
+	"id" : "Vulkan::glslc::@6890427a1f51a3e7e1df",
 	"imported" : true,
 	"local" : true,
-	"name" : "Vulkan::Headers",
+	"name" : "Vulkan::glslc",
+	"nameOnDisk" : "glslc.exe",
 	"paths" : 
 	{
 		"build" : ".",
 		"source" : "."
 	},
 	"sources" : [],
-	"type" : "INTERFACE_LIBRARY"
+	"type" : "EXECUTABLE"
 }
